@@ -129,7 +129,7 @@ if __name__ == "__main__":
     combined_transactions = inject_custom_anomalies(transactions_as_dicts)
     print(f"Injected synthetic anomalies. Total count now: {len(combined_transactions)}")
 
-    with open("transactions_raw.json", "w") as f:
+    with open("data/output/transactions_raw.json", "w") as f:
         json.dump(combined_transactions, f, indent=2, default=str)
 
     print("Saved to transactions_raw.json")
@@ -158,7 +158,7 @@ if __name__ == "__main__":
         }
     ]
 
-    with open("ground_truth_anomalies.json", "w") as f:
+    with open("data/ground_truth/ground_truth_anomalies.json", "w") as f:
         json.dump(anomaly_ground_truth, f, indent=2)
 
     print(f"Saved {len(anomaly_ground_truth)} ground-truth anomalies to ground_truth_anomalies.json")

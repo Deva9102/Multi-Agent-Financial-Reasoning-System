@@ -43,6 +43,6 @@ if __name__ == "__main__":
               f"qty: {lot['quantity']} | cost_basis: {lot['cost_basis']} | "
               f"current_value: {lot['current_value']} | {lot['position_type']} | {lot['purchase_date']}")
 
-    with open("tax_lots_from_plaid.json", "w") as f:
+    with open("data/output/tax_lots_from_plaid.json", "w") as f:
         json.dump(lots, f, indent=2)
     print(f"\nSaved to tax_lots_from_plaid.json")

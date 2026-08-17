@@ -29,8 +29,8 @@ def normalize_transaction(raw_txn: dict) -> dict:
     }
 
 def normalize_all(
-    input_path: str = "transactions_raw.json",
-    output_path: str = "normalized_transactions.json",) -> list[dict]:
+    input_path: str = "data/output/transactions_raw.json",
+    output_path: str = "data/output/normalized_transactions.json",) -> list[dict]:
     with open(input_path, "r") as f:
         raw_transactions = json.load(f)
     normalized = [normalize_transaction(txn) for txn in raw_transactions]

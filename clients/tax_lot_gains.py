@@ -2,7 +2,7 @@ import json
 from finnhub_client import get_quote
 
 
-def compute_gains(lots_path: str = "tax_lots_from_plaid.json"):
+def compute_gains(lots_path: str = "data/output/tax_lots_from_plaid.json"):
     with open(lots_path) as f:
         lots = json.load(f)
 
@@ -77,7 +77,7 @@ def compute_gains(lots_path: str = "tax_lots_from_plaid.json"):
               f"qty {quantity}, cost basis ${cost_basis}, live price ${current_price}, "
               f"live value ${current_value}, gain ${gain} ({gain_pct}%)")
 
-    with open("tax_lot_gains_live.json", "w") as f:
+    with open("data/output/tax_lot_gains_live.json", "w") as f:
         json.dump(results, f, indent=2)
 
     print(f"\nSaved {len(results)} lot results to tax_lot_gains_live.json")

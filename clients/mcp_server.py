@@ -23,9 +23,9 @@ def get_transactions() -> list[dict]:
     """
     Get the normalized list of transactions for the test persona,
     including any injected anomalies. Reads from the pre-built
-    normalized_transactions.json file created in Step 1a.
+    normalized_transactions.json.
     """
-    with open("normalized_transactions.json", "r") as f:
+    with open("data/output/normalized_transactions.json", "r") as f:
         return json.load(f)
 
 
@@ -74,7 +74,7 @@ def calculate_tax_lot_gain(institution_lot_id: str) -> dict:
     Args:
         institution_lot_id: The lot ID, e.g. 'EWZ-LONG-001', 'SBSI-LONG-002'
     """
-    with open("tax_lot_gains_live.json", "r") as f:
+    with open("data/output/tax_lot_gains_live.json", "r") as f:
         lots = json.load(f)
 
     for lot in lots:
@@ -87,5 +87,5 @@ def calculate_tax_lot_gain(institution_lot_id: str) -> dict:
 if __name__ == "__main__":
     print("Starting MCP server: personal-finance-command-center")
     print("Tools available: get_transactions, categorize_transaction, get_market_price, calculate_tax_lot_gain")
-    print("Waiting for a client to connect... (Ctrl+C to stop)")
+    print("Waiting for a client to connect...")
     mcp.run()
